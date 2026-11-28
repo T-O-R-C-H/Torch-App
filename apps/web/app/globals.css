@@ -1,0 +1,61 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-page: #0b0c0e;
+  --color-surface: #121419;
+  --color-surface-2: #181b21;
+  --color-line: #272b33;
+  --color-text: #e7e9ec;
+  --color-muted: #8b929d;
+  --color-ember: #f26b21;
+  --color-ember-soft: #3a2015;
+  --color-ok: #4ade80;
+  --color-warn: #fbbf24;
+  --color-bad: #f87171;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-mono), ui-monospace, 'SFMono-Regular', Menlo, monospace;
+}
+
+html {
+  color-scheme: dark;
+}
+
+body {
+  background-color: var(--color-page);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--color-ember);
+  color: #0b0c0e;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-ember);
+  outline-offset: 2px;
+  border-radius: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+details > summary {
+  cursor: pointer;
+}
+
+details > summary::marker {
+  color: var(--color-muted);
+}

@@ -1,0 +1,32 @@
+services:
+  - type: worker
+    name: torch-keeper
+    runtime: node
+    plan: starter
+    buildCommand: corepack enable && pnpm install --frozen-lockfile
+    startCommand: pnpm --filter @torch/indexer migrate && pnpm --filter @torch/indexer start
+    autoDeploy: true
+    envVars:
+      - key: NODE_VERSION
+        value: 24.22.2
+      - key: STELLAR_RPC_URL
+        value: https://soroban-testnet.stellar.org
+      - key: STELLAR_NETWORK_PASSPHRASE
+        value: Test SDF Network ; September 2015
+      - key: REGISTRY_CONTRACT_ID
+        value: CAPABMYRGX54YT5DODZL43ZMA73HEUZOGAD6DKHD2LZ7RMAPMGVARD5P
+      - key: KEEPER_SECRET_KEY
+        sync: false
+      - key: DATABASE_URL
+        fromDatabase:
+          name: torch-history
+          property: connectionString
+      - key: ALERT_WEBHOOK_URL
+        sync: false
+      - key: KEEPER_POLL_SECONDS
+        value: 30
+
+databases:
+  - name: torch-history
+    plan: basic-256mb
+    postgresMajorVersion: 17
