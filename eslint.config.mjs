@@ -10,6 +10,8 @@ export default tseslint.config(
       '**/.next/**',
       '**/dist/**',
       '**/coverage/**',
+      'site/**',
+      'artifacts/**',
       '**/*.d.ts',
       '**/next-env.d.ts',
     ],

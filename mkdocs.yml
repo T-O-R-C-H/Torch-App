@@ -1,0 +1,53 @@
+site_name: Torch App
+site_description: Dashboard, typed SDK and keeper for the Torch Soroban TTL registry.
+site_url: https://t-o-r-c-h.github.io/Torch-App/
+repo_url: https://github.com/T-O-R-C-H/Torch-App
+repo_name: T-O-R-C-H/Torch-App
+edit_uri: edit/main/docs/
+
+theme:
+  name: material
+  palette:
+    - scheme: slate
+      primary: deep orange
+      accent: orange
+      toggle:
+        icon: material/weather-night
+        name: Switch to light mode
+    - scheme: default
+      primary: deep orange
+      accent: orange
+      toggle:
+        icon: material/weather-sunny
+        name: Switch to dark mode
+  features:
+    - navigation.instant
+    - navigation.sections
+    - content.code.copy
+    - content.action.edit
+  icon:
+    repo: fontawesome/brands/github
+
+nav:
+  - Introduction: README.md
+  - Protocol mechanics: protocol.md
+  - Contract reference: contract-reference.md
+  - Dashboard guide: dashboard.md
+  - Keeper operations: keeper.md
+  - Developer guide: developer.md
+  - Deployment: deployment.md
+  - Ecosystem and positioning: ecosystem.md
+  - Contributing: contributing.md
+
+markdown_extensions:
+  - admonition
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.highlight
+  - pymdownx.superfences
+  - pymdownx.inlinehilite
+
+validation:
+  links:
+    absolute_links: relative_to_docs
