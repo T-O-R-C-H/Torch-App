@@ -122,7 +122,7 @@ export function Footer() {
         <span aria-hidden="true">·</span>
         <a
           className="hover:text-ember"
-          href="https://github.com/t-o-r-c-h/T.O.R.C.H"
+          href="https://github.com/T-O-R-C-H/Torch-contract"
           target="_blank"
           rel="noreferrer"
         >
@@ -130,7 +130,7 @@ export function Footer() {
         </a>
         <a
           className="hover:text-ember"
-          href="https://t-o-r-c-h.github.io/T.O.R.C.H/"
+          href="https://t-o-r-c-h.github.io/Torch-contract/"
           target="_blank"
           rel="noreferrer"
         >
