@@ -1,13 +1,30 @@
 # Torch
 
+[![CI](https://github.com/T-O-R-C-H/Torch-App/actions/workflows/ci.yml/badge.svg)](https://github.com/T-O-R-C-H/Torch-App/actions/workflows/ci.yml)
+[![license](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![network](https://img.shields.io/badge/network-testnet-blueviolet)](https://stellar.expert/explorer/testnet/contract/CAPABMYRGX54YT5DODZL43ZMA73HEUZOGAD6DKHD2LZ7RMAPMGVARD5P)
+[![dashboard](https://img.shields.io/badge/dashboard-live-brightgreen)](https://torch-app-ashen.vercel.app)
+
 The dashboard, typed SDK and keeper for Torch. A registry that stops Soroban contracts from going dark.
 
 **Testnet · unaudited · no payments.** The registry is deployed only on Stellar testnet. It never holds funds. There is no mainnet switch, no token, and no custody.
 
-- Registry: `CAPABMYRGX54YT5DODZL43ZMA73HEUZOGAD6DKHD2LZ7RMAPMGVARD5P`
-- Explorer: <https://stellar.expert/explorer/testnet/contract/CAPABMYRGX54YT5DODZL43ZMA73HEUZOGAD6DKHD2LZ7RMAPMGVARD5P>
-- Docs: <https://t-o-r-c-h.github.io/T.O.R.C.H/>
-- Contract repo: <https://github.com/t-o-r-c-h/T.O.R.C.H>
+| | |
+| --- | --- |
+| Live dashboard | <https://torch-app-ashen.vercel.app> |
+| Registry contract | `CAPABMYRGX54YT5DODZL43ZMA73HEUZOGAD6DKHD2LZ7RMAPMGVARD5P` |
+| Explorer | <https://stellar.expert/explorer/testnet/contract/CAPABMYRGX54YT5DODZL43ZMA73HEUZOGAD6DKHD2LZ7RMAPMGVARD5P> |
+| Contract repo | <https://github.com/T-O-R-C-H/Torch-contract> |
+| Protocol docs | <https://t-o-r-c-h.github.io/Torch-contract/> |
+| App docs | [`docs/`](docs/README.md) |
+| Submission brief | [`SUBMISSION.md`](SUBMISSION.md) |
+| Demo runbook | [`DEMO.md`](DEMO.md) |
+
+## Project status
+
+- M1 (registry contract) is deployed to testnet and covered by 32 Rust tests in the contract repo.
+- M2 (dashboard, typed SDK, keeper) is built, verified against live testnet, and deployed at <https://torch-app-ashen.vercel.app>.
+- Open work is tracked as scoped issues in this repo. The project is not yet in the Drips Wave approved list; [`SUBMISSION.md`](SUBMISSION.md) holds the submission material.
 
 Torch stores a declared list of watch policies. A keeper reads that list, checks the real TTLs over Soroban RPC, extends the target contract's instance **and** its Wasm code before either archives, and records what it did. The dashboard makes the policy list legible and gives an owner the controls the contract already exposes.
 
@@ -154,7 +171,7 @@ Use the **repository root** as the Vercel project root (or enable "include files
 ## Verification performed
 
 - `pnpm install`, `pnpm typecheck`, `pnpm lint`, `pnpm test`, `pnpm build` — all pass.
-- Live reads: `count() = 1`, policy #0, keeper `GBKPH…B54LB`, admin `GB2RB…FMI`, both TTL clocks, latest ledger.
+- Live reads at verification time: `count() = 1`, policy #0, keeper `GBKPH…B54LB`, admin `GB2RB…FMI`, both TTL clocks, latest ledger.
 - Real testnet writes with a throwaway funded account (all `SUCCESS`):
   - register: `a2753412a43c879b47d9d509c0ae21b37803384b883d36d8e63cb8dfa9660c27` (ledger 5,967,549, policy #1)
   - update: `c2e129124970799dfa678fc1dfa76a8040a40db26976fcef360190170ace054a`
@@ -167,12 +184,37 @@ Use the **repository root** as the Vercel project root (or enable "include files
 - Client bundle check: no `KEEPER_SECRET_KEY`, `ALERT_WEBHOOK_URL`, or `DATABASE_URL`.
 - Postgres history: migrations applied, `backfill` read real contract events and inserted the two `extended` events for policy #0 (`extended_at` 5,951,776 and 5,951,913). The history API returned them, and the detail page rendered the event rows.
 - Playwright against the production build at 1440×1000 and 375×812: overview, policy list, policy detail, removed-id state and register form all render with no page errors or console errors, no horizontal page overflow, and the no-wallet write block works. Screenshots are written to `artifacts/` (ignored).
+- Deployed dashboard: <https://torch-app-ashen.vercel.app> returns live data from `/api/registry` (`200`, current testnet ledger and registry counts when checked).
 
-Not verified in this environment: Freighter signatures in a real browser (the extension and a browser keystore are not available), the Render/Vercel deployment itself, and webhook delivery. The deployed URL and Render worker do not exist yet.
+Not verified in this environment: Freighter signatures through the browser extension (no extension or browser keystore was available), the Render keeper worker (defined but not deployed), and webhook delivery. The dashboard deployment is live; history stays unavailable until a keeper writes rows.
+
+A demo recording has not been made. [`DEMO.md`](DEMO.md) is the shot-by-shot runbook.
 
 ## Limits and non-goals
 
 Testnet only; no mainnet. No payments, tips, subscriptions, rent credits, tokens, staking or custody. No app accounts, passwords, sessions, email or profiles. No restore of already-archived contracts, no automatic upgrades, no persistent-data-key watching. Freighter is the only wallet, behind an adapter seam. No analytics suite, Prometheus, mobile app or AI anything.
+
+## Maintainers
+
+| Maintainer | Role | Contact |
+| --- | --- | --- |
+| [@techAlhaji](https://github.com/techAlhaji) | Contract, SDK, dashboard, keeper | ademolabuild@gmail.com |
+
+Community: open an [issue](https://github.com/T-O-R-C-H/Torch-App/issues) or ask in the [Stellar Discord](https://discord.com/invite/zVYdY3ktTn).
+
+## Contributing
+
+See [`CONTRIBUTING.md`](CONTRIBUTING.md). Issues are scoped for Drips Wave contributors: each has acceptance criteria and a stated tech stack. Security reports follow [`SECURITY.md`](SECURITY.md).
+
+## Contributors
+
+<a href="https://github.com/T-O-R-C-H/Torch-App/graphs/contributors">
+  <img src="https://contrib.rocks/image?repo=T-O-R-C-H/Torch-App" alt="Contributors" />
+</a>
+
+## License
+
+MIT. See [`LICENSE`](LICENSE).
 
 ## Known documentation discrepancies in the contract repo
 
