@@ -35,16 +35,16 @@ pnpm test
 pnpm build
 ```
 
-The web build succeeds without secrets. Server env is validated lazily, so `pnpm build` does not need a live RPC; the data routes are dynamic and fail with an actionable setup message instead of a white page.
+The web build succeeds without secrets. Server env is validated lazily, so `pnpm build` does not need a live RPC; the data routes are dynamic and fail with an actionable setup message instead of a white page. The web server falls back to the public testnet constants below, so a read-only deployment needs no configuration at all.
 
 ## Environment
 
 | Variable | Where | Required | Notes |
 | --- | --- | --- | --- |
-| `STELLAR_RPC_URL` | web server, indexer | yes | `https://soroban-testnet.stellar.org` |
-| `STELLAR_NETWORK_PASSPHRASE` | web server, indexer | yes | `Test SDF Network ; September 2015` |
-| `REGISTRY_CONTRACT_ID` | web server, indexer | yes | `C...` |
-| `NEXT_PUBLIC_REGISTRY_CONTRACT_ID` | web build | yes | Only public chain identifier; no secret |
+| `STELLAR_RPC_URL` | web server, indexer | web: no · indexer: yes | Web defaults to `https://soroban-testnet.stellar.org` |
+| `STELLAR_NETWORK_PASSPHRASE` | web server, indexer | web: no · indexer: yes | Web defaults to `Test SDF Network ; September 2015` |
+| `REGISTRY_CONTRACT_ID` | web server, indexer | web: no · indexer: yes | Web defaults to the live testnet registry; `C...` |
+| `NEXT_PUBLIC_REGISTRY_CONTRACT_ID` | web build | no | Only public chain identifier; no secret; defaults to the same registry |
 | `KEEPER_SECRET_KEY` | indexer only | yes | `S...`; never public, never in the web bundle |
 | `DATABASE_URL` | indexer, web | no | Enables history; SSL used outside localhost |
 | `ALERT_WEBHOOK_URL` | indexer | no | Fire-and-forget, 3s timeout |
@@ -145,7 +145,7 @@ History migrations are in `indexer/migrations/001_extension_history.sql`; `pnpm 
 
 ### Web — Vercel
 
-Use the **repository root** as the Vercel project root (or enable "include files outside root") so the pnpm workspace and `@torch/sdk` resolve. Build command: `pnpm --filter @torch/web build`; output: `apps/web/.next`. Set `STELLAR_RPC_URL`, `STELLAR_NETWORK_PASSPHRASE`, `REGISTRY_CONTRACT_ID`, `NEXT_PUBLIC_REGISTRY_CONTRACT_ID`, and optionally `DATABASE_URL`. Never set `KEEPER_SECRET_KEY` on Vercel. No `vercel.json` is needed.
+Use the **repository root** as the Vercel project root (or enable "include files outside root") so the pnpm workspace and `@torch/sdk` resolve. Build command: `pnpm --filter @torch/web build`; output: `apps/web/.next`. The public chain values fall back to the built-in testnet constants, so a read-only deploy needs no environment variables; set `STELLAR_RPC_URL`, `STELLAR_NETWORK_PASSPHRASE`, `REGISTRY_CONTRACT_ID`, `NEXT_PUBLIC_REGISTRY_CONTRACT_ID` only to override them, and `DATABASE_URL` to enable history. Never set `KEEPER_SECRET_KEY` on Vercel. No `vercel.json` is needed.
 
 ### Indexer — Render
 
